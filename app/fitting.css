@@ -1,0 +1,9 @@
+dialog.room {width:min(1100px,100vw);padding:28px;background:#fff8ef}
+.roomGrid {display:grid;grid-template-columns:1.3fr .7fr;gap:28px}
+.photoFrame {position:relative;min-height:52vh;background:#661f35;color:#fff8ef;display:grid;place-items:center;border-radius:24px}
+.photoFrame img {height:52vh;object-fit:contain}
+.photoFrame input {position:absolute;inset:0;opacity:0;cursor:pointer}
+.preview img {max-height:72vh;object-fit:contain;background:#661f35;border-radius:24px}
+.roomPiece {display:flex;gap:14px;align-items:center}
+.roomPiece .thumb {width:72px;height:88px}
+.stage {padding:12px 0;border-top:1px solid var(--line)}

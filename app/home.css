@@ -1,0 +1,107 @@
+:root { --cream:#fff8ef; --coral:#ff573d; --butter:#f9e776; --lilac:#d9c8ff; --pista:#d5e9ae; --powder:#bfdfff; --wine:#661f35; --ink:#161616; }
+body { background:var(--cream); color:var(--ink); font-family:"DM Sans Variable",system-ui,sans-serif; }
+.story { background:var(--cream); overflow:clip; padding-bottom:88px; }
+.storyNav { position:sticky; top:0; z-index:8; display:flex; justify-content:space-between; align-items:center; gap:16px; padding:14px 5vw; background:color-mix(in srgb, var(--cream) 86%, transparent); backdrop-filter:blur(16px); }
+.storyNav a { font:800 24px/1 "Bricolage Grotesque Variable",sans-serif; letter-spacing:-.04em; }
+.storyNav nav { display:flex; gap:16px; align-items:center; }
+.storyNav nav a, .storyNav nav button { font-weight:700; }
+.navActions { display:flex; gap:8px; align-items:center; }
+.openApp { display:none; }
+.coral,.ink { min-height:48px; padding:0 20px; border-radius:999px; font-weight:800; white-space:nowrap; }
+.coral { background:var(--coral); color:white; }
+.ink { background:var(--ink); color:var(--cream); }
+.hero { position:relative; min-height:100svh; padding:8vh 5vw 8vh; }
+.heroCopy { position:relative; z-index:3; max-width:760px; margin:16vh auto 0; text-align:center; }
+.hero h1 { font:800 clamp(68px,11vw,168px)/.84 "Bricolage Grotesque Variable",sans-serif; letter-spacing:-.07em; }
+.hero h1 span { display:block; }
+.hero em, .chapter em, .finale em { font-family:"Instrument Serif",Georgia,serif; font-style:italic; font-weight:400; color:var(--wine); }
+.hero p { margin:18px auto; max-width:28ch; font-size:20px; }
+.heroActions { display:flex; justify-content:center; gap:10px; flex-wrap:wrap; }
+.note { display:inline-block; border-bottom:2px solid var(--coral); transform:rotate(-5deg); font-weight:700; }
+.scribble, .arrow { position:absolute; z-index:2; fill:none; stroke:var(--coral); stroke-width:3; pointer-events:none; }
+.scribble { width:168px; left:50%; top:22%; transform:translateX(-50%) rotate(-8deg); }
+.arrow { width:110px; right:18vw; top:34%; }
+.moodPin { position:absolute; padding:0; background:none; border-radius:22px; overflow:hidden; box-shadow:0 18px 40px #16161624; z-index:1; }
+.moodPin img { width:100%; height:100%; object-fit:cover; }
+.moodPin:hover, .moodPin.chosen { z-index:4; }
+.moodPin.chosen { outline:3px solid var(--coral); }
+.m1 { width:17vw; height:30vh; left:3vw; top:18vh; transform:rotate(-8deg); }
+.m2 { width:13vw; height:24vh; right:5vw; top:12vh; transform:rotate(7deg); }
+.m3 { width:12vw; height:20vh; left:7vw; bottom:10vh; transform:rotate(5deg); }
+.m4 { width:11vw; height:16vh; right:9vw; bottom:16vh; transform:rotate(-6deg); }
+.m5 { width:14vw; height:26vh; left:20vw; top:7vh; transform:rotate(4deg); }
+.m6 { width:13vw; height:24vh; right:20vw; bottom:5vh; transform:rotate(-3deg); }
+.m7 { width:10vw; height:13vh; left:1vw; top:50vh; transform:rotate(9deg); }
+.m8 { width:9vw; height:12vh; right:2vw; top:48vh; transform:rotate(-10deg); }
+.m9 { width:11vw; height:16vh; left:40vw; bottom:2vh; transform:rotate(3deg); }
+.m10 { width:12vw; height:22vh; right:1vw; top:28vh; transform:rotate(6deg); }
+.m11 { width:11vw; height:16vh; left:28vw; bottom:4vh; transform:rotate(-7deg); }
+.m12 { width:10vw; height:18vh; left:1vw; top:8vh; transform:rotate(-4deg); }
+.chapter { padding:16vh 6vw 12vh; scroll-margin-top:84px; }
+.chapterCopy { display:grid; gap:16px; align-content:center; justify-items:start; }
+.blue { display:grid; grid-template-columns:.9fr 1.1fr; gap:32px; align-items:center; background:var(--powder); }
+.blue .pieceRow { grid-column:1 / -1; }
+.chapter h2, .finale h2 { font:800 clamp(52px,8.4vw,128px)/.86 "Bricolage Grotesque Variable",sans-serif; letter-spacing:-.06em; }
+.chapterNo { font-weight:800; letter-spacing:.12em; text-transform:uppercase; margin-bottom:12px; }
+.lede { max-width:36ch; font-size:18px; margin:8px 0 18px; }
+.yellow { background:var(--butter); }
+.wine { background:var(--wine); color:var(--cream); }
+.wine em { color:var(--butter); }
+.wine .lede { color:#f3d7c8; }
+.green { background:var(--pista); }
+.lilac { background:var(--lilac); }
+.outfitShot { position:relative; }
+.outfitShot img { width:min(100%,540px); margin:auto; border-radius:32px; box-shadow:0 24px 50px #16161622; }
+.tag { position:absolute; background:var(--cream); padding:8px 12px; border-radius:999px; font-weight:800; box-shadow:0 8px 20px #16161618; }
+.t1 { left:-4%; top:22%; } .t2 { right:-2%; top:58%; } .t3 { left:8%; bottom:6%; }
+.pieceRow, .findRail, .finaleBoard { display:flex; gap:16px; overflow:auto; padding:22px 0 8px; }
+.pieceCard, .findCard { flex:0 0 min(72vw,280px); background:var(--cream); border-radius:28px; padding:14px; text-align:left; }
+.pieceCard img, .findCard img { height:240px; object-fit:contain; background:#fff; border-radius:18px; }
+.pieceCard.on { outline:3px solid var(--butter); }
+.findCard { flex-basis:min(78vw,340px); min-height:560px; }
+.findCard img { height:300px; }
+.findCard h3 { font:800 32px/.95 "Bricolage Grotesque Variable",sans-serif; margin:10px 0; }
+.findCard b, .findCard small, .findCard p { display:block; margin:6px 0; }
+.findCard b { font-size:28px; }
+.f1 { transform:rotate(-2deg); }
+.f2 { transform:translateY(28px) rotate(2deg); }
+.f3 { transform:rotate(-1deg); }
+.compare { position:relative; min-height:68vh; margin:28px 0; border-radius:32px; overflow:hidden; background:#3d1220; touch-action:none; }
+.compare img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center 18%; }
+.compare .after { clip-path:inset(0 0 0 var(--split)); }
+.beforeTag, .afterTag { position:absolute; top:16px; background:var(--cream); color:var(--ink); padding:6px 10px; border-radius:999px; font-size:13px; font-weight:700; }
+.beforeTag { left:16px; } .afterTag { right:16px; }
+.handle { position:absolute; top:0; bottom:0; width:3px; background:var(--cream); transform:translateX(-50%); }
+.handle:after { content:""; position:absolute; top:50%; left:50%; width:44px; height:44px; border-radius:50%; background:var(--coral); transform:translate(-50%,-50%); }
+.compare input { position:absolute; left:8%; right:8%; bottom:18px; width:84%; accent-color:var(--coral); }
+.closetBoard, .verdictCard { display:grid; grid-template-columns:1.2fr .8fr; gap:24px; align-items:start; margin-top:28px; }
+.closetGrid { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+.closetGrid figure, .spendCard, .shareCard { background:var(--cream); border-radius:24px; padding:12px; }
+.closetGrid img { height:160px; object-fit:contain; background:white; border-radius:16px; }
+.closetGrid .matched { outline:3px solid var(--coral); }
+.spendCard { display:grid; gap:10px; justify-items:start; }
+.spendCard b { font-size:28px; }
+.ownedMove { display:flex; gap:12px; align-items:center; transition:opacity .4s; }
+.ownedMove img { width:72px; height:88px; object-fit:contain; background:white; border-radius:12px; }
+.decisions { display:flex; flex-wrap:wrap; gap:10px; margin-top:24px; }
+.decisions button { min-height:56px; padding:0 20px; border-radius:999px; background:white; font:800 16px/1 "Bricolage Grotesque Variable",sans-serif; }
+.decisions .dBUY { background:var(--coral); color:white; }
+.decisions .dTHRIFT { background:var(--ink); color:white; }
+.decisions .dRECREATE { background:var(--pista); color:var(--ink); }
+.decisions .dSKIP { background:var(--butter); color:var(--ink); }
+.decisions .on { outline:3px solid var(--wine); }
+.verdictCard { grid-template-columns:1fr 1fr 1.1fr; }
+.verdictCard img { border-radius:24px; max-height:52vh; object-fit:cover; }
+.verdictCard figcaption { margin-top:8px; font-weight:700; }
+.shareCard h3 { font:800 36px/.95 "Bricolage Grotesque Variable",sans-serif; margin:8px 0 12px; }
+.shareCard ul { list-style:none; padding:0; display:grid; gap:8px; margin:16px 0; }
+.shareCard li { display:flex; align-items:center; gap:10px; }
+.shareCard li img { width:48px; height:48px; object-fit:contain; background:white; border-radius:10px; }
+.finale { background:var(--cream); padding:12vh 6vw 8vh; text-align:center; }
+.finale h2 { margin:18px 0 22px; }
+.finaleBoard { justify-content:center; flex-wrap:wrap; }
+.finaleBoard img { width:140px; height:180px; object-fit:cover; border-radius:18px; }
+.finaleBoard img:nth-child(odd) { transform:rotate(-4deg); }
+.finaleBoard img:nth-child(even) { transform:rotate(3deg); }
+.storyFoot { display:flex; justify-content:space-between; gap:16px; align-items:center; padding:24px 6vw 48px; background:var(--cream); }
+.mobileDock { display:none; }
