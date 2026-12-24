@@ -112,6 +112,26 @@ test("mixed invalid, valid, duplicate; local tagging and no automatic transfer",
   expect(paid).toEqual([]);
 });
 
+test("public board link imports pins and matches a tagged piece",async ({page}) => {
+  const image = await photo("pin.png","#f3e6d4");
+  await page.route("**/api/board",route => route.fulfill({
+    json:{board:"outfits",pins:[{name:"pin.jpg",type:"image/png",data:image.buffer.toString("base64")}],skipped:0,note:"Imported the latest public pins from this board."},
+  }));
+  await page.goto("/");
+  await button(page,"Find my look").click();
+  await page.getByLabel("Pinterest board link").fill("https://www.pinterest.com/demo/outfits/");
+  await expect(button(page,"Import board")).toBeDisabled();
+  await page.getByRole("checkbox").check();
+  await button(page,"Import board").click();
+  await expect(page.locator(".rail button")).toHaveCount(1);
+  await button(page,"Tag manually").click();
+  await page.getByLabel("Category").selectOption("top");
+  await page.getByLabel("Type",{exact:true}).fill("sweater");
+  await page.getByLabel("Color").fill("cream");
+  await button(page,"Save details").click();
+  await expect(page.locator(".products")).toContainText("$18");
+});
+
 test("removing a pending image discards its late result",async ({page}) => {
   await localAccess(page);
   let release!:()=>void;

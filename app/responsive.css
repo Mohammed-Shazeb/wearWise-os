@@ -1,58 +1,23 @@
 @media (max-width:900px) {
-  .storyNav { gap:8px; padding:12px 4vw; }
-  .storyNav a { font-size:20px; }
-  .storyNav nav { display:none; }
-  .storyNav .coral { padding:0 14px; }
-  .openApp { display:inline-flex; padding:0 12px; font-size:14px; }
-  .storyNav .coral { font-size:14px; }
-  .blue, .closetBoard, .verdictCard { grid-template-columns:1fr; }
-  .hero { display:flex; flex-wrap:wrap; gap:10px; align-content:flex-start; padding:12px 5vw 18vh; min-height:auto; }
-  .heroCopy { order:2; width:100%; margin:8px 0 24px; }
-  .hero h1 { font-size:clamp(48px,14vw,72px); }
-  .moodPin { position:relative; order:1; left:auto !important; right:auto !important; top:auto !important; bottom:auto !important; width:28vw !important; height:13vh !important; }
-  .m7, .m8, .m9, .m10, .m11, .m12, .scribble, .arrow { display:none; }
-  .heroActions { margin-bottom:24px; }
-  .tag { position:static; display:inline-block; margin:8px 6px 0 0; }
-  .outfitShot { display:grid; }
-  .findCard { min-height:0; transform:none; }
-  .compare { min-height:62vh; }
-  .beforeTag { left:12px; top:12px; }
-  .afterTag { left:12px; right:auto; top:48px; }
-  .closetGrid { grid-template-columns:1fr 1fr; }
-  .mobileDock { display:none; }
-  .storyFoot { flex-direction:column; align-items:flex-start; padding-bottom:96px; }
-  .siteNav {grid-template-columns:1fr auto;gap:12px;padding:16px 5vw}
-  .siteNav nav {display:none}
-  .ctaFull {display:none}
-  .ctaShort {display:inline}
-  .navCta {font-size:14px;padding:0 4px}
-  .mobileLooks {display:flex;align-items:center;gap:8px}
-  .inspiration h1 {display:none}
-  .summary {grid-template-columns:1fr}
-  .heroPhoto {object-position:68% center}
-  .inspire,.shopBand,.wardrobeBand,.fittingBand,.board {grid-template-columns:1fr}
-  .inspireGrid {grid-template-columns:1fr 1fr}
-  .inspireMain {grid-column:1/-1}
-  .edge {display:none}
-  .styleRail figure {flex-basis:78vw}
-  .comparison,.products {grid-template-columns:1fr 1fr}
-  .board {grid-template-areas:"rail" "look" "matches" "summary"}
-  aside {display:flex;gap:8px;overflow:auto}
-  .rail {display:flex}
-  .rail button {width:64px;flex:0 0 auto}
-  .roomGrid,.pair,.fields {grid-template-columns:1fr}
-  .photoFrame,.photoFrame img {min-height:28vh;height:28vh}
-}
-@media (max-width:430px) {
-  .heroCopy { margin-top:8px; }
-  .moodPin { height:12vh !important; }
-  .chapter { padding:12vh 5vw 10vh; }
-  .chapter h2, .finale h2 { font-size:clamp(44px,14vw,64px); }
-}
-@media (max-width:380px) {
-  .storyNav .coral { display:none; }
-  .storyNav a { font-size:22px; }
+  .desktop { padding:48px 10px 92px; }
+  .iconCol { position:static; width:auto; grid-template-columns:repeat(4,1fr); margin-bottom:10px; }
+  .heroDesk, .heroShots, .board, .comparison, .products, .roomGrid, .pair, .fields { grid-template-columns:1fr; }
+  .heroDesk h1 { font-size:clamp(42px, 14vw, 64px); }
+  .siteNav nav, .mobileLooks { display:flex; }
+  .inspiration h1 { display:none; }
+  .summary, .board { grid-template-columns:1fr; }
+  .board { grid-template-areas:"rail" "look" "matches" "summary"; }
+  aside { display:flex; gap:8px; overflow:auto; }
+  .rail { display:flex; }
+  .rail button { width:64px; flex:0 0 auto; }
+  .floatWin, .dnaWindow { left:8px; right:8px; width:auto; }
+  header .bar { flex-wrap:wrap; gap:8px; min-height:auto; padding:8px 10px; }
+  .account { margin-left:auto; }
+  .product .thumb, .addPiece .thumb { height:180px; }
+  .scanWin { margin:0 0 12px; }
+  .taskbar { gap:6px; }
+  .taskChip { max-width:42vw; overflow:hidden; text-overflow:ellipsis; }
 }
 @media (prefers-reduced-motion:reduce) {
-  *,*::before,*::after {animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  *,*::before,*::after { animation:none!important; transition:none!important; }
 }

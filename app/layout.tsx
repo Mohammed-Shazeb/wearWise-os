@@ -1,15 +1,15 @@
-import "@fontsource-variable/bricolage-grotesque/wght.css";
-import "@fontsource/instrument-serif/latin-italic.css";
-import "@fontsource-variable/dm-sans/wght.css";
+import "@fontsource/pixelify-sans/latin-400.css";
+import "@fontsource/silkscreen/latin-400.css";
+import "@fontsource/bungee/latin-400.css";
 import "./studio.css";
 import "./board.css";
 import "./fitting.css";
-import "./home.css";
+import "./os.css";
 import "./responsive.css";
 
 export const metadata = {
-  title: "WearWise — Saved it. Now wear it.",
-  description: "Turn your saved outfits into something you can actually wear.",
+  title: "WearWise OS — Saved it? Wear it!",
+  description: "A Y2K fashion desktop for saved looks, wardrobe matching and try-on.",
 };
 export const viewport = { viewportFit: "cover" };
 

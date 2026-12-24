@@ -5,6 +5,7 @@ import { describe, type Choice, type Look, type outfit } from "../lib/workspace"
 import type { Access, Item, Slot } from "../lib/types";
 import { Check, Crop, Hanger, Thumb } from "./Controls";
 import Fitting from "./Fitting";
+import { Wiz } from "./Os";
 
 type Row = ReturnType<typeof outfit>["rows"][number];
 
@@ -119,6 +120,9 @@ export default function Matches({look,row,wardrobe,used,choose,access,edit,close
       <Check value={!!choice.newOnly} set={newOnly => choose({newOnly})}>Exclude thrift</Check>
     </div>
     <section className="verdict" aria-live="polite">
+      <Wiz mood={decision?.action === "Skip" ? "surprised" : decision?.action === "Recreate" ? "happy" : decision ? "confident" : "thinking"}>
+        {decision ? `${decision.action} is the current recommendation from your cap and matches.` : "Set a spending cap or choose No limit and I will compare the options."}
+      </Wiz>
       {decision ? <>
         <h2>{decision.action} <span>· {money(decision.spendCents)}</span></h2>
         <p>{explain(decision,owned ?? recommendation)} {decision.action !== "Recreate" && decision.nextStep}</p>

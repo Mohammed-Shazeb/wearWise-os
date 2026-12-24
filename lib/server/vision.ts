@@ -1,3 +1,4 @@
+import sharp from "sharp";
 import { z } from "zod";
 import { categories, visionSchema } from "../types";
 import { visionProviders } from "./config";
@@ -15,6 +16,25 @@ const completion = z.object({
   choices: z.array(z.object({ message: z.object({ content: z.string() }) })).min(1),
 });
 
+function readPrediction(content: string, width: number, height: number) {
+  const trimmed = content.trim().replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/, "");
+  const parsed = JSON.parse(trimmed) as { garments?: unknown };
+  const garments = Array.isArray(parsed.garments) ? parsed.garments.map(item => {
+    if (!item || typeof item !== "object") return item;
+    const garment = item as { box?: unknown; silhouette?: unknown; material?: unknown };
+    const box = Array.isArray(garment.box) ? garment.box.map(Number) : [];
+    const pixels = box.length === 4 && box.some(value => value > 2) && width > 0 && height > 0;
+    return {
+      ...garment,
+      silhouette: garment.silhouette == null || garment.silhouette === "" ? "unknown" : garment.silhouette,
+      material: garment.material == null || garment.material === "" ? "unknown" : garment.material,
+      box: pixels ? [box[0] > 1 ? box[0] / width : box[0], box[1] > 1 ? box[1] / height : box[1],
+        box[2] > 1 ? box[2] / width : box[2], box[3] > 1 ? box[3] / height : box[3]] : garment.box,
+    };
+  }) : parsed.garments;
+  return visionSchema.parse({ garments });
+}
+
 export async function detectGarments(
   providers: ReturnType<typeof visionProviders>,
   photo: Buffer,
@@ -22,6 +42,9 @@ export async function detectGarments(
 ) {
   const deadline = AbortSignal.timeout(25_000);
   const url = `data:image/jpeg;base64,${photo.toString("base64")}`;
+  const size = await sharp(photo).metadata();
+  const width = size.width ?? 0;
+  const height = size.height ?? 0;
   let failure = new ApiError(502, "Analysis unavailable. Retry or tag garments manually.");
   for (const [index, provider] of providers.entries()) {
     caller.throwIfAborted();
@@ -55,7 +78,7 @@ export async function detectGarments(
         continue;
       }
       const data = completion.parse(await response.json());
-      const output = visionSchema.parse(JSON.parse(data.choices[0].message.content));
+      const output = readPrediction(data.choices[0].message.content, width, height);
       signal.throwIfAborted();
       return { ...output, provider: provider.name };
     } catch (error) {

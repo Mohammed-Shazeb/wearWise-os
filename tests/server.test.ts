@@ -186,6 +186,16 @@ test("two-piece prediction: one normalized, oriented JPEG and validated detectio
   assert.deepEqual([metadata.width, metadata.height, metadata.exif], [800, 1600, undefined]);
 });
 
+test("pixel boxes from a vision model are normalized to the photo", async () => {
+  const cookie = await login();
+  replies.push(prediction([{ ...top, box: [0, 180, 800, 720] }]));
+  const response = await detect(post(form(await photo()), cookie));
+  assert.equal(response.status, 200);
+  const body = await response.json();
+  assert.equal(body.provider, "AgentRouter");
+  assert.deepEqual(body.garments[0].box, [0, 180 / 1600, 1, 720 / 1600]);
+});
+
 test("invalid boxes, image rejection, timeout and rate limit fall back once; empty results are valid", async () => {
   const cookie = await login();
   const data = form(await photo());

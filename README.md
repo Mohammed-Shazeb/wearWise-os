@@ -1,6 +1,6 @@
 # WearWise AI
 
-Compare a saved outfit with new, secondhand and already-owned pieces. One Next.js App Router app; no Pinterest credentials, scraping, account database or checkout. **Local prototype, not a live-verified release.**
+Compare a saved outfit with new, secondhand and already-owned pieces. One Next.js App Router app; no Pinterest login, account database or checkout. **Local prototype, not a live-verified release.**
 
 ## Run
 
@@ -13,7 +13,7 @@ npm run dev
 
 Open http://localhost:3000. Choose **Explore sample**. Pick the cream sweater, compare the $18 thrift option and $48 new option, then select **No limit**. Toggle **Exclude thrift** or enter `12`. To reuse an owned sweater, select **Add piece → Add manually**, confirm the attributes, save, close the drawer and select **Use mine**. The selected spend tracks your choices, not the recommendation. A missing piece is never counted as filled.
 
-**Upload saved looks** accepts 1–12 local JPEG, PNG or WebP files per batch, up to 10 MB and 40 MP each. Use photos you have permission to process; no minors. Use a flat lay when possible. For private local matching, leave AI analysis off and tag a category plus at least two fields. Tags, crop coordinates and ownership are editable. **Session → Clear my data** removes this tab’s session content and requests sign-out.
+**Upload saved looks** accepts 1–12 local JPEG, PNG or WebP files per batch, up to 10 MB and 40 MP each. **Find my look** also accepts a public Pinterest board link. WearWise reads that board’s public feed, imports the latest pin photos, up to 12, and then matches each tagged garment. Secret boards, profile pages and single pins are not imported. Use photos you have permission to process; no minors. Use a flat lay when possible. For private local matching, leave AI analysis off and tag a category plus at least two fields. Tags, crop coordinates and ownership are editable. **Session → Clear my data** removes this tab’s session content and requests sign-out.
 
 ## Optional server configuration for live checks
 

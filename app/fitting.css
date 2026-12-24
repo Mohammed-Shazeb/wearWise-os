@@ -1,6 +1,6 @@
-dialog.room {width:min(1100px,100vw);padding:28px;background:#fff8ef}
+dialog.room {width:min(1100px,100vw);padding:0 0 16px;background:#c0c0c0}
 .roomGrid {display:grid;grid-template-columns:1.3fr .7fr;gap:28px}
-.photoFrame {position:relative;min-height:52vh;background:#661f35;color:#fff8ef;display:grid;place-items:center;border-radius:24px}
+.photoFrame {position:relative;min-height:52vh;background:#152b8c;color:#fff;display:grid;place-items:center;border:2px solid #292929}
 .photoFrame img {height:52vh;object-fit:contain}
 .photoFrame input {position:absolute;inset:0;opacity:0;cursor:pointer}
 .preview img {max-height:72vh;object-fit:contain;background:#661f35;border-radius:24px}

@@ -11,6 +11,7 @@ import Matches from "./Matches";
 import Wardrobe from "./Wardrobe";
 import { useLibrary } from "./useLibrary";
 import Home from "./Home";
+import { DesktopChrome, StyleDna, useOs } from "./Os";
 
 type Props = { samples: Look[]; products: Item[]; seed: Item[] };
 type Panel = "upload"|"wardrobe"|"session"|"edit"|"analyze"|"clear";
@@ -48,6 +49,7 @@ export default function Studio({ samples, products, seed }: Props) {
   const [editing,setEditing] = useState<Slot>();
   const [authorizing,setAuthorizing] = useState(false);
   const [error,setError] = useState("");
+  const os = useOs();
   const looks = sample ? demo : library.looks;
   const look = looks.find(l => l.id === active) ?? looks[0];
   const key = sample ? "demo" : "personal";
@@ -133,7 +135,17 @@ export default function Studio({ samples, products, seed }: Props) {
     catch (e) {setError((e as Error).message);}
     finally {setAuthorizing(false);}
   }
-  return <>
+  const icons = [
+    { id: "closet", label: "My Closet", icon: "closet", open: () => open("wardrobe") },
+    { id: "find", label: "Find My Look", icon: "search", open: () => upload() },
+    { id: "fit", label: "Fitting Room", icon: "mirror", open: () => mode(true) },
+    { id: "inspo", label: "Inspiration", icon: "folder", open: () => upload() },
+    { id: "saved", label: "Saved Looks", icon: "floppy", open: () => mode(true) },
+    { id: "shop", label: "Shopping", icon: "bag", open: () => mode(true) },
+    { id: "dna", label: "Style DNA", icon: "butterfly", open: () => os.setPanel("dna") },
+    { id: "settings", label: "Settings", icon: "gear", open: () => os.setPanel("settings") },
+  ];
+  return <DesktopChrome os={os} icons={icons} task={look ? "StyleScanner.exe" : "WearWise.exe"}>
     {look && <header><nav className="bar" aria-label="Workspace">
       <button onClick={() => mode(!sample)} aria-label={sample ? "Personal looks" : "Sample looks"}>
         {sample ? <ArrowLeft/> : <GalleryHorizontalEnd/>}<span>{sample ? "Personal looks" : "Sample looks"}</span>
@@ -151,7 +163,7 @@ export default function Studio({ samples, products, seed }: Props) {
         <button className="icon" aria-label="Dismiss" onClick={() => library.setNotes([])}><X/></button>
       </div>}
       {!look ? <Home upload={upload} wardrobe={() => open("wardrobe")} explore={() => mode(true)} /> :
-      <div className="board">
+      <div className="osWindow scanWin"><header className="titlebar"><span>StyleScanner.exe</span></header><div className="board">
         <aside aria-label="Saved looks">
           <div className="rail">{looks.map(l => <button key={l.id} onClick={() => setActive(l.id)}
             aria-label={l.name} aria-pressed={l.id === look.id}>
@@ -204,10 +216,11 @@ export default function Studio({ samples, products, seed }: Props) {
           <div><small>All new</small>{money(plan.original)}</div>
           <div><small>Selected spend</small><strong>{money(plan.spend)}</strong></div>
         </div>}
-      </div>}
+      </div></div>}
     </main>
+    {os.panel === "dna" && <StyleDna looks={looks} wardrobe={wardrobe} close={() => os.setPanel(null)} />}
     {panel && <Dialog close={close} drawer={panel === "wardrobe"} title={{
-      upload:"Upload saved looks",session:"Your session",clear:"Clear my data",wardrobe:"My wardrobe",
+      upload:"Import_Inspiration.exe",session:"Your session",clear:"Clear my data",wardrobe:"MyCloset.exe",
       edit:"Garment details",analyze:"Analyze this look",
     }[panel]}>
       {error && <p role="alert">{error}</p>}
@@ -239,5 +252,5 @@ export default function Studio({ samples, products, seed }: Props) {
       {panel === "clear" && <div className="stack"><p>Remove this tab’s photos, wardrobe, choices and previews, and sign out? This does not delete third-party records or cancel submitted jobs.</p>
         <button className="primary" onClick={clear}>Clear and sign out</button></div>}
     </Dialog>}
-  </>;
+  </DesktopChrome>;
 }

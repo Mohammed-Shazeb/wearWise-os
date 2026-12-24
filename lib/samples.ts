@@ -14,8 +14,8 @@ export function makeSamples(items: Item[]): Look[] {
     return { id, name, image, aspect, source: "Sample photograph", slots, active: slots[0].id, choices: {} };
   }
   return [
-    look("neutral", "Everyday neutrals", "/campaign/neutral.webp", 0.75, top, pants, [[.18,.27,.82,.62],[.28,.58,.78,.99]]),
-    look("layers", "City layers", "/campaign/movement.webp", 0.75, coat, pants, [[.18,.28,.92,.92],[.22,.62,.62,.99]]),
-    look("weekend", "Weekend edit", "/campaign/street.webp", 0.75, shirt, pants, [[.28,.28,.72,.62],[.22,.58,.78,.99]]),
+    look("neutral", "Everyday neutrals", "/y2k/y2k-hero.webp", 4 / 3, top, pants, [[.28,.22,.78,.58],[.30,.52,.78,.98]]),
+    look("layers", "City layers", "/y2k/y2k-menswear.webp", 4 / 3, coat, pants, [[.28,.18,.78,.62],[.30,.52,.72,.98]]),
+    look("weekend", "Weekend edit", "/y2k/y2k-japan.webp", 4 / 3, shirt, pants, [[.32,.28,.70,.62],[.28,.52,.78,.98]]),
   ];
 }

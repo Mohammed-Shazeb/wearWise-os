@@ -11,7 +11,7 @@ aside {grid-area:rail}
 .rail button {padding:0;border:1px solid transparent}
 .rail button[aria-pressed=true] {border-color:var(--black)}
 .rail img {aspect-ratio:3/4}
-.canvas {position:relative;background:var(--powder);aspect-ratio:3/4;overflow:hidden;width:min(100%,560px);border-radius:28px}
+.canvas {position:relative;background:#a9deff;aspect-ratio:4/3;overflow:hidden;width:min(100%,560px);border:2px solid #292929}
 .canvas>div {position:relative;width:100%!important;height:100%!important}
 .canvas img {width:100%;height:100%;object-fit:cover;object-position:center 20%}
 .mobileLooks {display:none}

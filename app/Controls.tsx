@@ -1,7 +1,7 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { Camera, ImagePlus, X } from "lucide-react";
 import { boxSchema, categories, type Access, type Detection, type Item } from "../lib/types";
-import { formats, full } from "../lib/client";
+import { api, formats, full } from "../lib/client";
 
 export function Hanger() {
   return <svg className="hanger" viewBox="0 0 32 26" width="24" height="22" aria-hidden="true" fill="none"
@@ -95,23 +95,63 @@ export function ImportForm({ access, submit, wardrobe = false, initial = [] }: {
   access: Access; submit: (files: File[], analyze: boolean) => void; wardrobe?: boolean; initial?: File[];
 }) {
   const [files,setFiles] = useState<File[]>(initial);
+  const [board,setBoard] = useState("");
   const [rights,setRights] = useState(false);
   const [analyze,setAnalyze] = useState(false);
   const [drag,setDrag] = useState(false);
+  const [busy,setBusy] = useState(false);
+  const [problem,setProblem] = useState("");
   const picker = useRef<HTMLInputElement>(null);
   const camera = useRef<HTMLInputElement>(null);
   const limit = wardrobe ? 1 : 12;
   const choose = (f: FileList | null) => {
     setFiles(Array.from(f ?? []));
+    setBoard("");
     setRights(false);
     setAnalyze(false);
+    setProblem("");
   };
+  const drop = (transfer: DataTransfer) => {
+    const link = transfer.getData("text/uri-list") || transfer.getData("text/plain");
+    if (!wardrobe && !transfer.files.length && link.trim()) {
+      setFiles([]);
+      setBoard(link.trim());
+      setRights(false);
+      setAnalyze(false);
+      setProblem("");
+      return;
+    }
+    choose(transfer.files);
+  };
+  async function load() {
+    setBusy(true);
+    setProblem("");
+    try {
+      let batch = files;
+      if (!batch.length) {
+        const result = await api<{ pins: { name: string; type: string; data: string }[]; note?: string }>("board", {
+          url: board.trim(), consent: true,
+        });
+        batch = result.pins.map(pin => {
+          const bytes = Uint8Array.from(atob(pin.data), char => char.charCodeAt(0));
+          return new File([bytes], pin.name, { type: pin.type });
+        });
+        if (!batch.length) throw Error("No pin photos were found on that board.");
+      }
+      submit(batch, analyze);
+    } catch (error) {
+      setProblem((error as Error).message);
+    } finally {
+      setBusy(false);
+    }
+  }
+  const ready = rights && !busy && (files.length ? files.length <= limit : Boolean(board.trim()));
   return <div className="stack">
     <div className={`drop ${drag ? "over" : ""}`} onDragOver={e => {e.preventDefault();setDrag(true);}}
-      onDragLeave={() => setDrag(false)} onDrop={e => { e.preventDefault(); setDrag(false); choose(e.dataTransfer.files); }}>
+      onDragLeave={() => setDrag(false)} onDrop={e => { e.preventDefault(); setDrag(false); drop(e.dataTransfer); }}>
       <ImagePlus size={32}/>
-      <b>{files.length === 1 ? files[0].name : files.length ? `${files.length} selected` : wardrobe ? "One garment photo" : "Drop up to 12 saved images here"}</b>
-      <small>JPEG, PNG or WebP · 10 MB each</small>
+      <b>{files.length === 1 ? files[0].name : files.length ? `${files.length} selected` : wardrobe ? "One garment photo" : "Drop your favorite looks here!"}</b>
+      <small>{wardrobe ? "JPEG, PNG or WebP · 10 MB each" : "Drop pin photos, or paste a public Pinterest board link below."}</small>
       <div className="actions">
         <button className="secondary" onClick={() => picker.current?.click()}>{files.length ? "Change selection" : "Choose from gallery"}</button>
         {wardrobe && <button className="secondary" onClick={() => camera.current?.click()}><Camera/> Camera</button>}
@@ -119,13 +159,19 @@ export function ImportForm({ access, submit, wardrobe = false, initial = [] }: {
       <input hidden ref={picker} type="file" aria-label="Gallery files" accept={formats} multiple={!wardrobe} onChange={e => choose(e.target.files)}/>
       <input hidden ref={camera} type="file" aria-label="Camera photo" accept={formats} capture="environment" onChange={e => choose(e.target.files)}/>
     </div>
+    {!wardrobe && <label className="boardLink">Pinterest board link
+      <input value={board} onChange={e => { setBoard(e.target.value); setFiles([]); setProblem(""); }}
+        placeholder="https://www.pinterest.com/name/board/" autoComplete="off" spellCheck={false}/>
+    </label>}
+    {problem && <p role="alert">{problem}</p>}
     {files.length > limit && <p role="alert">Choose at most {limit} {wardrobe ? "photo" : "photos"}.</p>}
-    <small>Garment-only flat lays work best. Refreshing clears your images.</small>
+    <small>{wardrobe ? "Garment-only flat lays work best. Refreshing clears your images." : "Public boards only. WearWise reads the latest pins, up to 12, then matches each tagged piece."}</small>
     <Check value={rights} set={setRights}>I have image rights and consent from every person shown. No minors appear.</Check>
     {access.authorized && access.vision
       ? <Check value={analyze} set={setAnalyze}>Analyze with AgentRouter. Groq may receive the photo if the first analysis fails.</Check>
       : <small>{!access.vision ? "AI analysis needs a server vision key." : "Unlock AI access for detection."} You can tag locally without sharing photos.</small>}
-    <button className="primary" disabled={!rights || !files.length || files.length > limit}
-      onClick={() => submit(files, analyze)}>{analyze ? "Import & analyze" : "Import locally"}</button>
+    <button className="primary" disabled={!ready} onClick={() => void load()}>
+      {busy ? "Reading board…" : analyze ? "Import & analyze" : board.trim() && !files.length ? "Import board" : "Import locally"}
+    </button>
   </div>;
 }
