@@ -2,6 +2,22 @@
 
 Compare a saved outfit with new, secondhand and already-owned pieces. One Next.js App Router app; no Pinterest login, account database or checkout. **Local prototype, not a live-verified release.**
 
+## Screenshots
+
+| Y2K Desktop (`WearWise.exe`) | Import saved outfit / Pinterest board |
+| --- | --- |
+| ![WearWise OS desktop hero](./docs/screenshots/01-hero-desktop.jpg) | ![Import inspiration dialog](./docs/screenshots/02-import.jpg) |
+
+| Jacket matches (after `solid → striped` edit) | Blue jeans thrift match (`$32`) |
+| --- | --- |
+| ![Red track jacket weak matches $38 and $124](./docs/screenshots/03-jacket-matches.jpg) | ![Blue jeans $32 secondhand recommendation](./docs/screenshots/04-jeans-thrift.jpg) |
+
+| Fitting room setup (Clothsy AI consent step) | Owned wardrobe reveal (`Recreate · $0`) |
+| --- | --- |
+| ![Clothsy AI fitting room consent setup — live preview pending](./docs/screenshots/05-fitting-room.jpg) | ![Owned blue jeans selected — Recreate at $0](./docs/screenshots/06-closet-recreate.jpg) |
+
+*Captures come from the local app running illustrative sample inventory. No live Clothsy try-on preview was generated in these screenshots (setup state only).*
+
 ## Run
 
 Use Node 24 and npm. On Windows, run `npm.cmd` / `npx.cmd` if PowerShell blocks the `.ps1` wrappers.

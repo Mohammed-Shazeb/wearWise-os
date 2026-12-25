@@ -11,12 +11,12 @@ private/
 *.log
 *.local
 
-# Heavy demo recordings, local probes, screenshots, and film render artifacts
+# Heavy demo recordings, local probes, screenshots, and film projects (keep code-only repo on GitHub)
 demo/
 screenshots/
 film/
-film-v2/public/
-film-cdrom/public/
+film-v2/
+film-cdrom/
 **/*.mp4
 **/*.webm
 **/*.wav
