@@ -1,0 +1,10 @@
+{
+  "name": "wearwise-film-v2",
+  "private": true,
+  "version": "2.0.0",
+  "type": "module",
+  "scripts": {
+    "render": "remotion render src/index.ts WearWiseV2 out/wearwise-90s-hackathon-final.mp4 --codec=h264 --crf=18 --pixel-format=yuv420p",
+    "render:clean": "remotion render src/index.ts WearWiseV2Clean out/wearwise-90s-clean.mp4 --codec=h264 --crf=18 --pixel-format=yuv420p"
+  }
+}

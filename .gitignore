@@ -1,4 +1,5 @@
 node_modules/
+**/node_modules
 .next/
 *.tsbuildinfo
 next-env.d.ts
@@ -8,3 +9,23 @@ test-results/
 playwright-report/
 private/
 *.log
+*.local
+
+# Heavy demo recordings, local probes, screenshots, and film render artifacts
+demo/
+screenshots/
+film/
+film-v2/public/
+film-cdrom/public/
+**/*.mp4
+**/*.webm
+**/*.wav
+**/*.mp3
+**/qa_stills
+**/.hyperframes
+**/.transcode-cache
+**/.waveform-cache
+**/.thumbnails
+**/out
+**/deliver
+
