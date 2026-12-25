@@ -1,0 +1,28 @@
+services:
+  - type: web
+    name: wearwise-os
+    runtime: node
+    plan: starter
+    region: oregon
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm start -- -H 0.0.0.0 -p $PORT
+    healthCheckPath: /api/session
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      - key: DEMO_ACCESS_CODE
+        sync: false
+      - key: SESSION_SECRET
+        sync: false
+      - key: AGENTROUTER_BASE_URL
+        sync: false
+      - key: AGENTROUTER_API_KEY
+        sync: false
+      - key: AGENTROUTER_VISION_MODEL
+        value: deepseek-v4.1-flash
+      - key: GROQ_API_KEY
+        sync: false
+      - key: GROQ_VISION_MODEL
+        value: qwen/qwen3.8-27b
+      - key: CLOTHSY_API_KEY
+        sync: false

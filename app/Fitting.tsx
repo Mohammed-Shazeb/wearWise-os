@@ -209,7 +209,12 @@ export default function Fitting({ item, access }: { item: Item; access: Access }
         <div className="roomCopy stack">
           <div className="roomPiece">
             {!result && <Thumb item={item}/>}
-            <div><small>{item.source}{item.photo ? "" : " · Sample illustration"}</small><h3>{item.title}</h3></div>
+            <div>
+              <small>{item.source}{item.photo ? " · Photo-backed product" : " · Sample illustration"}</small>
+              <h3>{item.title}</h3>
+              {garment.value && <small>Attached garment photo replaces the catalog thumbnail for Clothsy.</small>}
+              {!item.photo && !garment.value && <small>Catalog card title and illustration. Attach a real single-garment photo of this piece before generating — the look photo is not sent as the product.</small>}
+            </div>
           </div>
           {result && <div className="tabs">
             <button aria-pressed={!original} onClick={() => setOriginal(false)}>AI preview</button>

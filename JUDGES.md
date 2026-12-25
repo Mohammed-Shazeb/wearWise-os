@@ -1,10 +1,20 @@
-# Private judge walkthrough
+# Judge walkthrough (30 seconds, no keys)
 
-Send the verified HTTPS address and private access code separately, not in this document. The local walkthrough needs neither. No public URL has been verified.
+Share the HTTPS URL publicly. Share `DEMO_ACCESS_CODE` only in Devpost **testing notes**, never in the repo.
 
-1. Open the app in a clean browser, select **Explore sample**, and choose the cream sweater. The markers are fixtures, not detections. The sample listings show a $48 new sweater and $18 secondhand alternative.
-2. Select the $48 item. Set **No limit** for Thrift, **Exclude thrift** for Buy, then enter a $12 cap for Skip. The recommendation does not silently change your catalog choice.
-3. Choose **Add piece → Add manually**. Check the sweater attributes, save, close and confirm **Use mine**. Recreate now adds $0. Remove the sweater in **My wardrobe** to restore the previous choice. Select the trousers and compare the sample pair already owned.
-4. Switch to **Personal looks**. Upload a permitted image and choose **Import locally → Tag manually**. No sample wardrobe entry should appear.
-5. Only if authorized and configured: unlock **Session** with the code. Check analysis consent during upload. Select a matching product, supply a real garment photo if needed, and provide an adult shopper photo with permission. Confirm both images before spending a credit. Reopen or resume an existing preview instead of resubmitting.
-6. Finish with **Session → Clear my data → Clear and sign out**. Never send private photos, signed links, keys or codes in feedback.
+## No-key path
+
+1. Open the app. Choose **Explore an example**.
+2. Everyday neutrals: cream sweater **$48** new vs **$18** thrift. Check **No limit** → Thrift · $18. **Exclude thrift** → Buy · $48. Cap **12** → Skip · $0.
+3. **Add piece → Use sample closet on Everyday neutrals** → Recreate · $0 (owned cream + trousers). Outfit savings shows dollars and % avoided.
+4. Open **Fitting room**. Catalog cards labeled **Illustration** need an attached garment photo; **Photo-backed · try-on ready** items can use the product JPEG. Generation stays disabled until Session unlock + consent. Sample mode never spends credits.
+
+## Optional AI path (private code)
+
+1. **Session** → enter the demo code.
+2. Upload a rights-cleared adult look, consent, analyze. Badge should read **Detected by AgentRouter** or **Detected by Groq fallback**, never a fake engine.
+3. Select a photo-backed product or attach a single-garment photo + front-facing adult shopper. Confirm both. **Generate preview · 1 credit**.
+4. Expect **AI-generated preview · Clothsy AI**, elapsed time, Original vs AI toggle, and “not a fit guarantee.” Close pauses polling; **Resume preview** must not POST a second try-on.
+5. **Session → Clear my data**.
+
+No minors. No deceptive or explicit uploads. Never paste keys, cookies, or signed result URLs into issues or the public repo.

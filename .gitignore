@@ -11,12 +11,15 @@ private/
 *.log
 *.local
 
-# Heavy demo recordings, local probes, raw screenshots, and film projects (keep code-only repo on GitHub)
+# Heavy demo recordings, local probes, raw screenshots, unused legacy story/campaign assets, and film projects
 /demo/
 /screenshots/
 /film/
 /film-v2/
 /film-cdrom/
+/public/story/
+/public/campaign/
+/public/y2k/y2k-mirror.webp
 **/*.mp4
 **/*.webm
 **/*.wav

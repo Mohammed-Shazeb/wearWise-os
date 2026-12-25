@@ -1,6 +1,8 @@
-# WearWise AI
+# WearWise OS
 
-Compare a saved outfit with new, secondhand and already-owned pieces. One Next.js App Router app; no Pinterest login, account database or checkout. **Local prototype, not a live-verified release.**
+**Saved it? Wear it.** Compare a saved outfit or public Pinterest board with new, secondhand and already-owned pieces on a Y2K 2004 desktop. One Next.js App Router app; no Pinterest login, account database or checkout. **MIT licensed.** Sample matching is live in-browser; **real Clothsy try-on and the public HTTPS URL are pending your deploy + 1-credit check.**
+
+**Live demo:** _add HTTPS URL after hosting._ Repo: [wearWise-os](https://github.com/Mohammed-Shazeb/wearWise-os).
 
 ## Screenshots
 
@@ -64,9 +66,4 @@ npm start
 
 The browser suite launches its own production server on loopback port 3187. Test doubles exist only in tests, never as public API flags. See [verification](VERIFY.md), [handoff](BUILD.md) and [judge walkthrough](JUDGES.md).
 
-For a Node host (for example, a private Render Web Service):
-
-1. Publish only authorized source and assets to a private repository. Exclude `.env*` except `.env.example`, screenshots with private content, build outputs, private photos and the supplied brief unless redistribution is authorized.
-2. Choose Node 24, root directory `.`, build `npm ci --include=dev && npm run build`, start `npm start -- -H 0.0.0.0 -p $PORT`. Health check `/api/session`. Require HTTPS, keep the original Host and scheme, disable request-body and signed-URL logging, do not cache `/api/*`, and allow at least 30 seconds per server request.
-3. Set private environment variables. **Before enabling paid routes publicly**, require private host access and persistent gateway rate limits on `/api/session`, `/api/detect`, `/api/images`, `/api/tryons` and `/api/status`, or hard provider spending caps. Allow status checks every 2.5 seconds. The in-memory failed-login throttle is per process, not a spending limit. Reserve judge credits.
-4. Deploy only after authorization. In a clean browser verify HTTPS, private cookie flags, unauthenticated denial, sample access, allowed same-origin POSTs, and the live checks in `VERIFY.md`. Share the URL and demo code separately. No deployment is included.
+`render.yaml` and `Dockerfile` target **Node 24** (`sharp` needs `runtime = "nodejs"`). Build `npm ci --include=dev && npm run build`, start `npm start -- -H 0.0.0.0 -p $PORT`, health `/api/session`. Set only these names in the host dashboard: `DEMO_ACCESS_CODE`, `SESSION_SECRET`, `AGENTROUTER_BASE_URL`, `AGENTROUTER_API_KEY`, `GROQ_API_KEY`, `CLOTHSY_API_KEY` (optional model overrides in `.env.example`). **Vercel** also works if functions stay Node (not Edge) and honor `maxDuration` on `/api/detect`, `/api/images`, `/api/tryons`, `/api/board`. Sample + manual tagging need no login and burn no credits; paid routes require the demo code. In-app rate limits are per process — still set an edge spend cap before sharing Clothsy publicly. Share the URL and demo code separately. Do not deploy until you approve.

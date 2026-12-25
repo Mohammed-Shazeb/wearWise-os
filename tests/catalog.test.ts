@@ -25,21 +25,23 @@ test("seeded offers, wardrobe and photo eligibility stay distinct", () => {
   uniqueIds([...catalog, ...sampleWardrobe]);
   assert.ok(new Set(sampleCatalog.map(item => item.image)).size >= 12);
   assert.deepEqual(new Set(sampleCatalog.map(item => item.category)), new Set(["top", "bottom", "outerwear"]));
-  const [owned] = sampleWardrobe;
-  assert.equal(owned.source, "owned");
-  assert.equal(owned.priceCents, 0);
+  const trousers = sampleWardrobe.find(item => item.id === "trousers-owned")!;
+  const sweater = sampleWardrobe.find(item => item.id === "sweater-owned")!;
+  assert.equal(trousers.source, "owned");
+  assert.equal(trousers.priceCents, 0);
   assert.equal(catalog.some(item => item.source === "owned"), false);
   const lookup = (id: string) => sampleCatalog.find(item => item.id === id)!;
-  const fields = ({ category, subtype, colorFamily, pattern, silhouette }: typeof owned) =>
+  const fields = ({ category, subtype, colorFamily, pattern, silhouette }: typeof trousers) =>
     [category, subtype, colorFamily, pattern, silhouette];
-  assert.deepEqual(fields(owned), fields(lookup("trousers-new")));
-  assert.deepEqual(fields(owned), ["bottom", "trousers", "black", "solid", "wide-leg"]);
+  assert.deepEqual(fields(trousers), fields(lookup("trousers-new")));
+  assert.deepEqual(fields(trousers), ["bottom", "trousers", "black", "solid", "wide-leg"]);
+  assert.deepEqual(fields(sweater), fields(lookup("cream-new")));
   assert.deepEqual(fields(lookup("cream-new")), ["top", "sweater", "cream", "ribbed", "regular"]);
   assert.deepEqual(fields(lookup("cream-new")), fields(lookup("cream-thrift")));
   assert.equal(lookup("cream-new").priceCents, 4800);
   assert.equal(lookup("cream-thrift").priceCents, 1800);
   assert.equal(lookup("black-new").colorFamily, "black");
-  assert.ok([...sampleCatalog, owned].every(item => !item.photo && item.image.endsWith(".webp")));
+  assert.ok([...sampleCatalog, ...sampleWardrobe].every(item => !item.photo && item.image.endsWith(".webp")));
   assert.ok(catalog.every(item => item.photo === item.image.endsWith(".jpg")));
 });
 

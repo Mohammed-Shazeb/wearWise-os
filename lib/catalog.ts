@@ -51,6 +51,7 @@ export const sampleCatalog: Item[] = [
 
 export const sampleWardrobe: Item[] = [
   sample("trousers-owned", "My black trousers", "owned", 0, { ...tailored, material: "unknown" }, "trousers-new"),
+  sample("sweater-owned", "My cream sweater", "owned", 0, { ...knit, material: "unknown" }, "cream-new"),
 ];
 
 const photos = photoCatalogSchema.parse(imported).items.map(item => ({ ...item, photo: true }));

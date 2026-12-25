@@ -18,9 +18,9 @@ async function cut(url: string, box: Detection["box"]) {
   return canvas.toDataURL("image/jpeg",0.9);
 }
 
-export default function Wardrobe({ items, save, remove, access, queue, suggestion, sample }: {
+export default function Wardrobe({ items, save, remove, access, queue, suggestion, sample, reveal }: {
   items: Item[]; save: (item: Item) => void; remove: (id: string) => void;
-  access: Access; queue: PhotoQueue; suggestion?: Detection; sample: boolean;
+  access: Access; queue: PhotoQueue; suggestion?: Detection; sample: boolean; reveal?: () => void;
 }) {
   const [step,setStep] = useState<"list"|"photo"|"edit">("list");
   const [current,setCurrent] = useState<Item>();
@@ -89,6 +89,7 @@ export default function Wardrobe({ items, save, remove, access, queue, suggestio
     {error && <p role="alert">{error}</p>}
     {step === "list" ? <>
       <p>{sample ? "Sample closet · separate from your personal wardrobe." : "Only in memory. Refresh to clear your pieces."}</p>
+      {reveal && <button className="primary" onClick={reveal}>Use sample closet on Everyday neutrals</button>}
       {items.map(item => <div key={item.id} className="closetRow">
         <Thumb item={item}/><b>{item.title}</b>
         <button aria-label={`Edit ${item.title}`} className="icon" onClick={() => start(item)}><Pencil/></button>

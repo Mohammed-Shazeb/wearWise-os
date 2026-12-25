@@ -196,12 +196,27 @@ test("pixel boxes from a vision model are normalized to the photo", async () => 
   assert.deepEqual(body.garments[0].box, [0, 180 / 1600, 1, 720 / 1600]);
 });
 
+test("HTML gateway pages fall back once; oversize boxes clamp; inverted boxes still fail", async () => {
+  const cookie = await login();
+  const data = form(await photo());
+  replies.push(new Response("<!doctype html><html><p>gateway</p>", {
+    status: 200, headers: { "content-type": "text/html" },
+  }), prediction([{ ...top, box: [-10, 0, 1.4, 0.45] }]));
+  const clamped = await detect(post(data, cookie));
+  assert.equal(clamped.status, 200);
+  const body = await clamped.json();
+  assert.equal(body.provider, "Groq");
+  assert.deepEqual(body.garments[0].box, [0, 0, 1, 0.45]);
+  replies.push(prediction([{ ...top, box: [0.8, 0, 0.2, 1] }]), prediction([]));
+  const inverted = await detect(post(data, cookie));
+  assert.deepEqual(await inverted.json(), { provider: "Groq", garments: [] });
+});
+
 test("invalid boxes, image rejection, timeout and rate limit fall back once; empty results are valid", async () => {
   const cookie = await login();
   const data = form(await photo());
   for (const failure of [
     prediction([{ ...top, box: [0.8, 0, 0.2, 1] }]),
-    prediction([{ ...top, box: [0, 0, 1.1, 1] }]),
     new Response("PRIVATE", { status: 400 }),
     new DOMException("PRIVATE", "TimeoutError"),
     new Response(null, { status: 429 }),
@@ -298,6 +313,13 @@ test("Clothsy contract: separate uploads, exact payload, same idempotency key on
   await assertError(limited, 429);
   assert.equal(limited.headers.get("retry-after"), "17");
   await assertError(await status(post({ handle }, cookie)), 410);
+});
+
+test("Clothsy HTML gateway is rejected without leaking the page", async () => {
+  const cookie = await login();
+  const input = await generation(cookie);
+  replies.push(new Response("<html>PRIVATE</html>", { status: 202, headers: { "content-type": "text/html" } }));
+  await assertError(await tryons(post(input, cookie)), 502);
 });
 
 test("no creation without fresh consent, valid request ID and correct same-session photos", async () => {

@@ -33,6 +33,7 @@ function Product({slot,match,selected,pick,expanded,illustration}:{
     {expanded && <small>{score}/100 points · {comparable}/4 compared</small>}
     {owned && <span className="use">{disabled ? "Not close enough" : selected ? "Undo" : "Use mine"}</span>}
     {illustration && <small>Illustration</small>}
+    {!owned && (item.photo ? <small>Photo-backed · try-on ready</small> : <small>Illustration · attach a garment photo</small>)}
   </button>;
 }
 
@@ -136,6 +137,9 @@ export default function Matches({look,row,wardrobe,used,choose,access,edit,close
     </section>
     {selected && !owned && <>
       {selected.item.listingUrl && <a href={selected.item.listingUrl} target="_blank" rel="noreferrer">View listing</a>}
+      <p className="tryonHint">{selected.item.photo
+        ? "Photo-backed product · ready for Clothsy AI try-on after consent."
+        : "Sample illustration · attach a real single-garment photo before generating."}</p>
       <Fitting key={selected.item.id} item={selected.item} access={access}/>
     </>}
   </section>;

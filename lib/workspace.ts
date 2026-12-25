@@ -52,5 +52,14 @@ export function outfit(look: Look, products: Item[], wardrobe: Item[]) {
     }
     return cents;
   };
-  return { rows, missing, original: total("original"), spend: total("picked") };
+  const original = total("original");
+  const spend = total("picked");
+  const ownedCount = rows.filter(r => r.owned).length;
+  const thriftCents = rows.reduce((sum, row) => {
+    const item = row.picked?.item;
+    return item?.source === "thrift" && item.priceCents != null ? sum + item.priceCents : sum;
+  }, 0);
+  const saved = original != null && spend != null ? Math.max(0, original - spend) : null;
+  const percent = original && saved != null ? Math.round((saved / original) * 100) : null;
+  return { rows, missing, original, spend, ownedCount, thriftCents, saved, percent };
 }

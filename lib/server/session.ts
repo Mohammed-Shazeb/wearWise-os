@@ -66,7 +66,9 @@ export function access(request: Request): Access {
 
 export function sessionCookie(request: Request, clear = false) {
   const value = clear ? "" : sign("session", randomUUID());
-  const secure = new URL(request.url).protocol === "https:" ? "; Secure" : "";
+  const proto = request.headers.get("x-forwarded-proto")?.split(",")[0].trim()
+    || new URL(request.url).protocol.replace(":", "");
+  const secure = proto === "https" ? "; Secure" : "";
   return `${cookieName}=${value}; Path=/api; HttpOnly; SameSite=Strict; Max-Age=${clear ? 0 : lifetime}${secure}`;
 }
 

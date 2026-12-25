@@ -178,6 +178,13 @@ export default function Studio({ samples, products, seed }: Props) {
             {look.busy ? <p>{look.source}</p> : <>
               {look.error && <p>{look.error}</p>}
               {!look.slots.length && <p>Add a garment to start matching.</p>}
+              {look.source && look.slots.length > 0 && !look.busy && <p className="engine">
+                {look.source === "AgentRouter" ? "Detected by AgentRouter"
+                  : look.source === "Groq" ? "Detected by Groq fallback"
+                    : look.source.startsWith("Sample") ? "Sample markers · not a live detection"
+                      : look.source === "Local upload" ? "Manual tagging"
+                        : look.source}
+              </p>}
             </>}
           </div>
           <div className="pieces">
@@ -212,9 +219,13 @@ export default function Studio({ samples, products, seed }: Props) {
           </section>}
         {plan.rows.length > 0 && <div className="summary">
           <div><strong>{plan.missing.length ? "Still needed" : "Outfit complete"}</strong>
-            {plan.missing.length > 0 && <small>{plan.missing.join(", ")}</small>}</div>
-          <div><small>All new</small>{money(plan.original)}</div>
-          <div><small>Selected spend</small><strong>{money(plan.spend)}</strong></div>
+            {plan.missing.length > 0 && <small> {plan.missing.join(", ")}</small>}</div>
+          <div><small>All new </small>{money(plan.original)}</div>
+          <div><small>Selected spend </small><strong>{money(plan.spend)}</strong></div>
+          <div className="savings">
+            <small>Outfit savings</small>
+            <p>Thrift picks {money(plan.thriftCents)} · Owned {plan.ownedCount} · Saved {money(plan.saved)}{plan.percent != null ? ` (${plan.percent}%)` : ""}</p>
+          </div>
         </div>}
       </div></div>}
     </main>
@@ -228,7 +239,21 @@ export default function Studio({ samples, products, seed }: Props) {
         mode(false);setActive(library.add(files,analyze));close();
       }}/>}
       {panel === "wardrobe" && <Wardrobe items={wardrobe} access={access} queue={library.queue} sample={sample}
-        suggestion={row?.slot} save={item => updateWardrobe(item.id,item)} remove={id => updateWardrobe(id)}/>}
+        suggestion={row?.slot} save={item => updateWardrobe(item.id,item)} remove={id => updateWardrobe(id)}
+        reveal={sample && look?.id === "neutral" ? () => {
+          const cream = wardrobe.find(i => i.id === "sweater-owned");
+          const pants = wardrobe.find(i => i.id === "trousers-owned");
+          if (!cream || !pants) return;
+          patch({
+            choices: {
+              ...look.choices,
+              [look.slots[0].id]: { ...look.choices[look.slots[0].id], owned: cream.id },
+              [look.slots[1].id]: { ...look.choices[look.slots[1].id], owned: pants.id },
+            },
+            active: look.slots[0].id,
+          });
+          close();
+        } : undefined}/>}
       {panel === "edit" && editing && <div className="stack">
         <Editor image={look.image} value={editing} update={v => setEditing({...v,id:editing.id})}/>
         <button className="primary" onClick={() => finishEdit()}>Save details</button>

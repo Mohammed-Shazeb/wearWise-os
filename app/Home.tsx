@@ -5,7 +5,7 @@ import { formats } from "../lib/client";
 
 const stickers = [
   ["y2k-hero", "Night racing look"],
-  ["y2k-mirror", "Mirror selfie"],
+  ["y2k-wardrobe", "My closet"],
   ["y2k-menswear", "Garage menswear"],
   ["y2k-japan", "Tokyo street style"],
   ["y2k-flatlay", "Pink bed flat lay"],

@@ -5,7 +5,7 @@ import ts from "eslint-config-next/typescript";
 export default defineConfig([
   ...next,
   ...ts,
-  globalIgnores(["test-results/**", "playwright-report/**"]),
+  globalIgnores(["test-results/**", "playwright-report/**", "demo/**", "film/**", "film-v2/**", "film-cdrom/**"]),
   // Native images keep temporary blobs and vendor URLs out of the optimizer.
   { rules: { "@next/next/no-img-element": "off" } },
 ]);

@@ -2,7 +2,7 @@
 
 ## What ships
 
-The 12 transparent garment SVGs under `public/catalog/` are original WearWise drawings for interface testing. No stock or third-party product photos are included. Regenerate from the original patterns with `npx tsx lib/catalog-art.ts`. Inventory, prices and details in `sampleCatalog` are fictional sample data. The removable sample wardrobe entry `trousers-owned` reuses `trousers-new.svg`. Keep this wardrobe out of personal mode.
+The 12 transparent garment SVGs under `public/catalog/` are original WearWise drawings for interface testing. No stock or third-party product photos are included. Regenerate from the original patterns with `npx tsx lib/catalog-art.ts`. Inventory, prices and details in `sampleCatalog` are fictional sample data. The removable sample wardrobe entries `trousers-owned` and `sweater-owned` reuse `trousers-new.webp` and `cream-new.webp`. Keep this wardrobe out of personal mode.
 
 Files use `/catalog/{id}.svg` with viewBox origin `0 0`:
 
@@ -11,6 +11,15 @@ Files use `/catalog/{id}.svg` with viewBox origin `0 0`:
 - **480 × 540:** `blazer-new`, `coat-new`.
 
 All illustrations are `photo: false`. Never send one to live try-on, even converted to JPEG. Resolve the ID from the server's own catalog and require `photo: true`; never trust photo flags or URLs from a client. A raster decoder cannot distinguish a genuine photo from an illustration.
+
+## Desktop & sample-look visuals (`public/y2k/`)
+
+The active Y2K desktop uses:
+
+- **Wallpapers:** `wall-pink.webp`, `wall-aqua.webp`, `wall-cyber.webp`
+- **Sample look scenes & hero stickers:** `y2k-hero.webp`, `y2k-menswear.webp`, `y2k-japan.webp`, `y2k-flatlay.webp`, `y2k-wardrobe.webp`, `prod-racing.webp`
+
+Legacy unreferenced assets under `public/story/` and `public/campaign/` are excluded from Git tracking so only active assets ship in the repository. **Before public submission:** confirm you hold rights/terms permitting public display for every raster asset in `public/y2k/` (for example, original AI-generated imagery created under commercial/public-use terms, or licensed stock). Never keep unverified third-party photos or likenesses in the repository or catalog.
 
 ## Photos still required
 

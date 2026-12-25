@@ -15,7 +15,10 @@ body[data-theme="cyber"] { background-color:#221344; color:#fff; }
 body[data-theme="cyber"] :is(.osWindow, dialog, .heroWin, .scanWin, .floatWin, .dnaWindow, .taskbar, .startMenu, header, .board, .matches, .summary, .windowBody) {
   color:#151515;
 }
+body[data-theme="aqua"] .deskIcon { color:#08304a; text-shadow:0 0 4px #fff, 1px 1px 0 #fff; }
+body[data-theme="cyber"] .deskIcon { color:#fff; text-shadow:0 0 6px #000, 1px 1px 0 #000; }
 body[data-theme="cyber"] small { color:#301543; }
+.engine { font:12px Silkscreen, monospace; }
 button, a, input, select { font:inherit; }
 button { cursor:pointer; }
 img { display:block; max-width:100%; }
@@ -29,7 +32,7 @@ img { display:block; max-width:100%; }
 .desktop { min-height:100dvh; padding:18px 18px 64px 118px; position:relative; }
 .skipWear { position:absolute; left:12px; top:8px; color:var(--link); }
 .iconCol { position:absolute; left:12px; top:36px; display:grid; gap:12px; width:92px; }
-.deskIcon { display:grid; justify-items:center; gap:4px; background:transparent; border:0; color:#fff; text-shadow:1px 1px 0 #221344; }
+.deskIcon { display:grid; justify-items:center; gap:4px; background:transparent; border:0; color:#fff; text-shadow:0 0 4px #000, 1px 1px 0 #221344; }
 .deskIcon span { font-size:10px; text-align:center; line-height:1.15; max-width:92px; }
 .pix { width:32px; height:32px; image-rendering:pixelated; background:#ff8fce; border:2px solid #fff; box-shadow:2px 2px 0 #292929; }
 .pix-closet { background:linear-gradient(#c9aeff, #ff8fce); }

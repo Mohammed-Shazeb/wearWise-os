@@ -50,7 +50,7 @@ export function useLibrary() {
         if (analyze && entry.photo) {
           const {slots,provider} = await detect(entry.photo.file,signal);
           signal.throwIfAborted();
-          update(id,{slots,active:slots[0]?.id,source:provider,busy:false,choices:{},
+          update(id,{slots,active:slots[0]?.id,source:provider || "Manual tagging",busy:false,choices:{},
             error:slots.length ? undefined : "No visible garments detected."});
         }
       });

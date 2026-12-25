@@ -1,12 +1,14 @@
 import { uploadPhoto } from "../../../lib/server/clothsy";
 import { clothsyKey } from "../../../lib/server/config";
-import { ApiError, json } from "../../../lib/server/http";
+import { ApiError, json, limitRoute } from "../../../lib/server/http";
 import { normalizePhoto, photoForm } from "../../../lib/server/photo";
 import { issueHandle, paid } from "../../../lib/server/session";
 
 export const runtime = "nodejs";
+export const maxDuration = 30;
 
 export const POST = paid(async (request, session) => {
+  limitRoute(request, "images", 20);
   if (!clothsyKey()) throw new ApiError(503, "Set CLOTHSY_API_KEY to enable live try-on.");
   const { form, file } = await photoForm(request);
   const kind = form.get("kind");

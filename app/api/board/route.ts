@@ -1,10 +1,12 @@
 import { z } from "zod";
 import { importBoard, limitBoard } from "../../../lib/server/board";
-import { endpoint, json, readJson } from "../../../lib/server/http";
+import { endpoint, json, limitRoute, readJson } from "../../../lib/server/http";
 
 export const runtime = "nodejs";
+export const maxDuration = 45;
 
 export const POST = endpoint(async request => {
+  limitRoute(request, "board", 6);
   const { url } = await readJson(request, z.strictObject({
     url: z.string().min(1).max(500),
     consent: z.literal(true),

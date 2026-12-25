@@ -25,7 +25,9 @@ export function endpoint(handler: (request: Request) => Promise<Response> | Resp
         const url = new URL(request.url);
         // Next may use its internal hostname in request.url in development.
         const host = request.headers.get("host") ?? url.host;
-        if (request.headers.get("origin") !== `${url.protocol}//${host}`) {
+        const proto = request.headers.get("x-forwarded-proto")?.split(",")[0].trim() || url.protocol.replace(":", "");
+        const origin = request.headers.get("origin");
+        if (origin !== `${proto}://${host}` && origin !== `${url.protocol}//${host}`) {
           throw new ApiError(403, "Submit this request from the WearWise site.");
         }
       }
@@ -76,6 +78,19 @@ export async function readJson<T>(request: Request, schema: z.ZodType<T>): Promi
   } catch {
     throw new ApiError(400, "Invalid request. Check the fields and required consent.");
   }
+}
+
+const hits = new Map<string, number[]>();
+export function limitRoute(request: Request, route: string, max: number, windowMs = 60_000) {
+  const now = Date.now();
+  const key = `${route}:${request.headers.get("x-forwarded-for")?.split(",")[0].trim() || "local"}`;
+  const list = (hits.get(key) ?? []).filter(time => time > now - windowMs);
+  if (list.length >= max) {
+    const seconds = Math.ceil((list[0] + windowMs - now) / 1000);
+    throw new ApiError(429, "Too many requests. Wait and try again.", String(Math.max(1, seconds)));
+  }
+  list.push(now);
+  hits.set(key, list);
 }
 
 export function retryDelay(response: Response): string | undefined {

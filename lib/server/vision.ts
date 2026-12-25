@@ -16,20 +16,45 @@ const completion = z.object({
   choices: z.array(z.object({ message: z.object({ content: z.string() }) })).min(1),
 });
 
+function jsonPayload(raw: string) {
+  const trimmed = raw.trim();
+  if (!trimmed || trimmed.startsWith("<") || trimmed.toLowerCase().startsWith("<!doctype")) {
+    throw new ApiError(502, "Analysis returned a web page instead of garment data. Retry or tag manually.");
+  }
+  const fenced = trimmed.replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/, "");
+  const start = fenced.indexOf("{");
+  const end = fenced.lastIndexOf("}");
+  if (start < 0 || end <= start) {
+    throw new ApiError(502, "Analysis did not return JSON. Retry or tag manually.");
+  }
+  try {
+    return JSON.parse(fenced.slice(start, end + 1)) as { garments?: unknown };
+  } catch {
+    throw new ApiError(502, "Analysis JSON could not be read. Retry or tag manually.");
+  }
+}
+
+function edge(value: number, size: number, pixels: boolean) {
+  const n = pixels && size > 0 ? value / size : value;
+  return Math.min(1, Math.max(0, n));
+}
+
 function readPrediction(content: string, width: number, height: number) {
-  const trimmed = content.trim().replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/, "");
-  const parsed = JSON.parse(trimmed) as { garments?: unknown };
+  const parsed = jsonPayload(content);
   const garments = Array.isArray(parsed.garments) ? parsed.garments.map(item => {
     if (!item || typeof item !== "object") return item;
     const garment = item as { box?: unknown; silhouette?: unknown; material?: unknown };
-    const box = Array.isArray(garment.box) ? garment.box.map(Number) : [];
-    const pixels = box.length === 4 && box.some(value => value > 2) && width > 0 && height > 0;
+    const raw = Array.isArray(garment.box) ? garment.box.map(Number) : [];
+    const pixels = raw.length === 4 && raw.some(value => value > 1.5) && width > 0 && height > 0;
+    const box = raw.length === 4
+      ? [edge(raw[0], width, pixels), edge(raw[1], height, pixels),
+        edge(raw[2], width, pixels), edge(raw[3], height, pixels)]
+      : garment.box;
     return {
       ...garment,
       silhouette: garment.silhouette == null || garment.silhouette === "" ? "unknown" : garment.silhouette,
       material: garment.material == null || garment.material === "" ? "unknown" : garment.material,
-      box: pixels ? [box[0] > 1 ? box[0] / width : box[0], box[1] > 1 ? box[1] / height : box[1],
-        box[2] > 1 ? box[2] / width : box[2], box[3] > 1 ? box[3] / height : box[3]] : garment.box,
+      box,
     };
   }) : parsed.garments;
   return visionSchema.parse({ garments });
@@ -77,12 +102,19 @@ export async function detectGarments(
         }
         continue;
       }
-      const data = completion.parse(await response.json());
+      const type = response.headers.get("content-type") ?? "";
+      const body = await response.text();
+      if (type.includes("html") || body.trimStart().startsWith("<")) {
+        failure = new ApiError(502, `${provider.name} returned a web page. Retry or tag manually.`);
+        continue;
+      }
+      const data = completion.parse(JSON.parse(body));
       const output = readPrediction(data.choices[0].message.content, width, height);
       signal.throwIfAborted();
       return { ...output, provider: provider.name };
     } catch (error) {
       caller.throwIfAborted();
+      if (error instanceof ApiError) failure = error;
       if (signal.aborted || (error instanceof Error && error.name === "TimeoutError")) {
         failure = new ApiError(504, "Analysis timed out. Retry or tag manually.");
       }

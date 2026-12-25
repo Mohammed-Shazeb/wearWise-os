@@ -50,7 +50,12 @@ async function call<T>(
       ...init, headers, signal, cache: "no-store", redirect: "error",
     });
     if (response.status !== expected) throw providerError(response);
-    const data = schema.parse(await response.json());
+    const type = response.headers.get("content-type") ?? "";
+    const text = await response.text();
+    if (type.includes("html") || text.trimStart().startsWith("<")) {
+      throw new ApiError(502, "Clothsy returned a web page instead of job data. Retry the same request.");
+    }
+    const data = schema.parse(JSON.parse(text));
     signal.throwIfAborted();
     return { data, retryAfter: retryDelay(response) };
   } catch (error) {
